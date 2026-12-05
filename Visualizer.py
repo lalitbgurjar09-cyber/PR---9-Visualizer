@@ -8,9 +8,9 @@ class SalesDataAnalyzer:
     """Loads a sales CSV and lets the user analyze and plot it."""
 
     def __init__(self, file_path=None):
-        self.data = None          # main DataFrame
-        self.splits = {}          # DataFrames created by split_data
-        self.last_fig = None      # last plot, used when saving
+        self.data = None
+        self.splits = {}
+        self.last_fig = None
         if file_path:
             self.load_data(file_path)
 
@@ -18,7 +18,7 @@ class SalesDataAnalyzer:
         # close any open plot windows
         plt.close("all")
 
-    # ---------- loading and exploring ----------
+    # loading and exploring
 
     def load_data(self, file_path):
         try:
@@ -54,7 +54,7 @@ class SalesDataAnalyzer:
         else:
             print("Invalid choice.")
 
-    # ---------- cleaning ----------
+    # cleaning
 
     def clean_data(self):
         """Basic cleaning: remove duplicates, fix types, strip text."""
@@ -98,7 +98,7 @@ class SalesDataAnalyzer:
         except ValueError:
             print("Invalid value for this column.")
 
-    # ---------- numpy arrays and math ----------
+    # numpy arrays and math
 
     def numpy_demo(self):
         if "Sales" not in self.data.columns:
@@ -129,7 +129,7 @@ class SalesDataAnalyzer:
             print("Profit margin % added as a new column.")
             print(self.data[["Sales", "Profit", "Margin %"]].head())
 
-    # ---------- combine and split ----------
+    # combine and split
 
     def combine_data(self, other_dataframe, method="concat", key=None):
         if method == "concat":
@@ -150,7 +150,7 @@ class SalesDataAnalyzer:
         for name, df in self.splits.items():
             print(name, "->", len(df), "rows")
 
-    # ---------- search, sort, filter, aggregate ----------
+    # search, sort, filter, aggregate
 
     def search_sort_filter(self, action, **kw):
         df = self.data
@@ -175,7 +175,7 @@ class SalesDataAnalyzer:
             result = self.data[column].agg(func)
         print(result)
 
-    # ---------- statistics ----------
+    # statistics
 
     def statistical_analysis(self):
         num = self.data.select_dtypes(include="number")
@@ -189,7 +189,7 @@ class SalesDataAnalyzer:
         self.data.describe().to_csv(file_name)
         print("Summary saved to", file_name)
 
-    # ---------- pivot and advanced ----------
+    # pivot and advanced
 
     def create_pivot_table(self, index, columns, values, aggfunc):
         table = pd.pivot_table(self.data, index=index, columns=columns,
